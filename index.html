@@ -1,0 +1,108 @@
+<html>
+<head>
+  <title>Live CC App</title>
+  <style>
+    * {
+      font-family: "Times New Roman", serif;
+      text-align: center;
+    }
+    body {
+      background-color: #fdf6e3; /* cream background */
+      margin: 0;
+      padding: 0;
+      color: #3e2723; /* dark brown text */
+    }
+    h1 {
+      background-color: #7b4b5a;  /* classic brown */
+      color: #fdf6e3;
+      padding: 15px;
+      margin: 0 0 20px 0;
+    } 
+    form {
+      background: #fffbea;  /* lighter cream box */
+      display: inline-block;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #a1887f;
+    }
+    input[type="number"] {
+      padding: 8px;
+      width: 200px;
+      border: 1px solid #5d4037;
+      border-radius: 4px;
+      background: #fffdf5;
+      color: #3e2723;
+    }
+    input[type="radio"] {
+      margin: 10px;
+    }
+    label {
+      color: #4e342e;
+      font-weight: bold;
+    }
+    input[type="submit"] {
+      background-color: #7b4b5a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 18px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background-color: #5d4037; /* darker brown */
+    }
+    h2 {
+      margin-top: 20px;
+      color: #006400;  /* dark green for result */
+      font-size: 26px;
+    }
+  </style></head>
+<body>
+  <h1>Live CC App</h1>
+
+  <form onsubmit="convert(event)">
+    <input type="number" step="0.01" id="amt" placeholder="Enter amount" required />
+    <br><br>
+
+    <label><input type="radio" name="currency" value="USD" checked> USD</label>
+    <label><input type="radio" name="currency" value="EUR"> EUR</label>
+    <label><input type="radio" name="currency" value="GBP"> GBP</label>
+    <br><br>
+
+    <input type="submit" value="Convert to ₹" />
+  </form>
+
+  <h2 id="msg"></h2>
+
+  <script>
+    function convert(event) {
+      event.preventDefault();
+
+      let amt = document.getElementById("amt").value;
+      let msg = document.getElementById("msg");
+      let currency = document.querySelector('input[name="currency"]:checked').value;
+
+      let url = "https://api.exchangerate-api.com/v4/latest/" + currency;
+
+      fetch(url)
+      .then(res => res.json())
+      .then(data => {
+        let rate = data["rates"]["INR"];
+        let result = parseFloat(amt) * rate;
+        msg.innerHTML = "₹ " + result.toFixed(2);
+      })
+      .catch(err => {
+        msg.innerHTML = "Error fetching data!";
+      });
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
